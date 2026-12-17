@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MiniC • Синтаксичний аналізатор</title>
+    <style>/*CSS*/</style>
+</head>
+<body>
+<header>
+    <div class="identity">
+        <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#5646d6"/>
+            <path d="M18 9V18M9 25V18H27V25" stroke="white" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
+            <g fill="white"><circle cx="18" cy="9.5" r="3.4"/><circle cx="9" cy="25" r="3.4"/></g>
+            <circle cx="27" cy="25" r="3.4" fill="#97ffe1"/>
+        </svg>
+        <h1>Mini<span>C</span></h1><span class="subtitle">Flex + Bison</span>
+    </div>
+    <div class="commands">
+        <label class="preset"><i data-icon="files"></i><select aria-label="Оберіть приклад" id="examples"></select><i data-icon="down"></i></label>
+        <button class="primary" id="run" title="Виконати аналіз (Ctrl + Enter)"><i data-icon="play"></i>Запустити<kbd>Ctrl ↵</kbd></button>
+    </div>
+</header>
+<main>
+    <section class="workbench" aria-label="Вхідна програма і результат">
+        <div class="bar codebar">
+            <strong><i data-icon="code"></i><span id="filename">main.c</span></strong>
+            <div>
+                <button id="reset" title="Відновити поточний приклад" aria-label="Відновити приклад"><i data-icon="reset"></i></button>
+                <button id="open" title="Відкрити .c з комп’ютера" aria-label="Відкрити файл"><i data-icon="folder"></i></button>
+                <button id="save" title="Зберегти C-код" aria-label="Зберегти C-код"><i data-icon="download"></i></button>
+                <input hidden type="file" id="file" accept=".c,.txt">
+            </div>
+        </div>
+        <div id="editor">
+            <pre id="gutter" aria-hidden="true"></pre>
+            <pre id="ink" aria-hidden="true"></pre>
+            <textarea id="code" wrap="off" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" aria-label="Вхідний код мовою C"></textarea>
+        </div>
+        <div class="console">
+            <div class="bar"><strong><i data-icon="terminal"></i>Консоль</strong><span id="status" role="status"></span></div>
+            <div id="output" aria-live="polite"></div>
+            <div id="metrics"></div>
+        </div>
+    </section>
+    <section class="results" aria-label="Результати розбору">
+        <nav>
+            <button data-tab="ast" class="active"><i data-icon="tree"></i>Дерево AST</button>
+            <button data-tab="tokens"><i data-icon="list"></i>Токени <span id="count"></span></button>
+            <button data-tab="trace"><i data-icon="layers"></i>LALR(1)</button>
+            <button data-tab="python"><i data-icon="code"></i>Python</button>
+            <button id="export" title="Зберегти AST як JSON" aria-label="Зберегти результат"><i data-icon="download"></i></button>
+        </nav>
+        <div id="panel">
+            <div id="ast" class="view">
+                <svg id="canvas" xmlns="http://www.w3.org/2000/svg" aria-label="Абстрактне синтаксичне дерево"><g id="graph"></g></svg>
+                <span id="nodeCount"></span>
+                <div class="zoom">
+                    <button id="minus" aria-label="Зменшити" title="Зменшити"><i data-icon="minus"></i></button>
+                    <button id="fit" title="Вмістити все дерево" aria-label="Вмістити дерево"><i data-icon="fit"></i></button>
+                    <button id="plus" title="Збільшити" aria-label="Збільшити"><i data-icon="plus"></i></button>
+                </div>
+                <div id="empty" hidden></div>
+            </div>
+            <div id="tokens" class="view" hidden></div>
+            <div id="trace" class="view" hidden></div>
+            <div id="python" class="view" hidden></div>
+        </div>
+        <footer id="info"></footer>
+    </section>
+</main>
+<script id="wasm" type="application/octet-stream">WASM_BASE64</script>
+<script>
+const samples = /*SAMPLES*/;
+const grammar = /*GRAMMAR*/;
+/*LOGIC*/
+</script>
+</body>
+</html>

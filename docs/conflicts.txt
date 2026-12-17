@@ -1,0 +1,27 @@
+LC_ALL=C bison -Wcounterexamples -o build/sr.c docs/shift-reduce.y
+docs/shift-reduce.y: warning: 1 shift/reduce conflict [-Wconflicts-sr]
+docs/shift-reduce.y: warning: shift/reduce conflict on token '+' [-Wcounterexamples]
+  Example: expr '+' expr * '+' expr
+  Shift derivation
+    expr
+    * 2: expr '+' expr
+                  * 2: expr * '+' expr
+  Reduce derivation
+    expr
+    * 2: expr                 '+' expr
+         * 2: expr '+' expr *
+LC_ALL=C bison -Wcounterexamples -o build/rr.c docs/reduce-reduce.y
+docs/reduce-reduce.y: warning: 1 reduce/reduce conflict [-Wconflicts-rr]
+docs/reduce-reduce.y: warning: reduce/reduce conflict on token $end [-Wcounterexamples]
+  Example: ID *
+  First reduce derivation
+    start
+    * 1: variable
+         * 3: ID *
+  Second reduce derivation
+    start
+    * 2: argument
+         * 4: ID *
+docs/reduce-reduce.y:6.11-12: warning: rule useless in parser due to conflicts [-Wother]
+    6 | argument: ID ;
+      |           ^~
